@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة القضايا المجهولة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div id="main-screen">
+            <div class="header-actions">
+                <div class="plus-side">
+                    <button class="btn-plus-gold" onclick="openPaymentScreen()">
+                        اشتراك بلس <i class="fas fa-check-circle verified-badge"></i>
+                    </button>
+                </div>
+                
+                <div class="social-section">
+                    <div class="social-box-container">
+                        <div class="social-grid">
+                            <a href="https://youtube.com/YOUR_CHANNEL" target="_blank" class="social-btn yt">
+                                <i class="fab fa-youtube social-icon"></i> يوتيوب
+                            </a>
+                            <a href="https://facebook.com/YOUR_PAGE" target="_blank" class="social-btn fb">
+                                <i class="fab fa-facebook-f social-icon"></i> فيسبوك
+                            </a>
+                            <a href="https://tiktok.com/@YOUR_USER" target="_blank" class="social-btn tt">
+                                <i class="fab fa-tiktok social-icon"></i> تيك توك
+                            </a>
+                            <a href="https://instagram.com/YOUR_USER" target="_blank" class="social-btn ig">
+                                <i class="fab fa-instagram social-icon"></i> انستجرام
+                            </a>
+                            <a href="https://discord.gg/YOUR_INVITE" target="_blank" class="social-btn dc">
+                                <i class="fab fa-discord social-icon"></i> ديسكورد
+                            </a>
+                        </div>
+                    </div>
+                    <div class="developer-credits">By : Mazika</div>
+                </div>
+            </div>
+
+            <h1 class="main-title">ملفات القضايا</h1>
+            <div id="cases-container" class="cases-container"></div>
+        </div>
+
+        <div id="payment-screen" style="display: none;">
+            <h2 class="main-title">الخطوة الأولى: اختر طريقة الدفع</h2>
+            <p style="color: #cccccc; margin-bottom: 25px; font-size: 0.95rem;">اختر طريقة التحويل المناسبة لتفعيل اشتراك بلس</p>
+            
+            <div class="payment-grid">
+                <button class="pay-btn fawry">
+                    <i class="fas fa-money-bill-transfer"></i> Fawry
+                </button>
+                <button class="pay-btn vf-cash">
+                    <i class="fab fa-square-font-awesome-stroke"></i> Vodafone Cash
+                </button>
+                <button class="fab fa-cc-visa pay-btn visa">
+                     Visa
+                </button>
+                <button class="pay-btn paypal">
+                    <i class="fab fa-paypal"></i> PayPal
+                </button>
+            </div>
+            
+            <button class="btn-back-red" onclick="closePaymentScreen()">رجوع للخلف</button>
+        </div>
+
+        <div id="game-screen" style="display: none;">
+            <h2 id="game-case-title" class="main-title"></h2>
+            
+            <div class="story-box">
+                <p id="story-text"></p>
+            </div>
+            
+            <button id="reveal-roles-btn" class="btn-green" onclick="startRolesDistribution()">كشف الأدوار</button>
+        </div>
+
+        <div id="role-screen" style="display: none;">
+            <div class="modal-content">
+                <div id="pass-phone-view">
+                    <h3>سلم التليفون لـ</h3>
+                    <h2 id="next-player-name" style="color: #ffd700;"></h2>
+                    <p>محدش يبص غير اللاعب بس</p>
+                    <p>لما تكون مستعد اضغط علي عرض الدور</p>
+                    <button class="btn-gold" onclick="showPlayerRole()">عرض الدور</button>
+                </div>
+                
+                <div id="show-role-view" style="display: none;">
+                    <div id="role-status-box" class="status-box"></div>
+                    <h2 id="role-title" style="margin-top: 15px;"></h2>
+                    <p id="role-description" style="color: #cccccc; padding: 10px; line-height: 1.5;"></p>
+                    <button class="btn-gold" onclick="nextPlayerRole()">الدور الي بعدو</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="timer-screen" style="display: none;">
+            <div class="timer-container">
+                <svg class="timer-svg" viewBox="0 0 100 100">
+                    <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                    <circle id="timer-progress" class="timer-circle-progress" cx="50" cy="50" r="45"></circle>
+                </svg>
+                <div class="timer-text-box">
+                    <div id="countdown-timer">120</div>
+                    <span>ثانية متبقية</span>
+                </div>
+            </div>
+            
+            <div class="story-box">
+                <h3>تطورات التحقيق:</h3>
+                <p id="investigation-hint"></p>
+            </div>
+        </div>
+
+        <div id="voting-screen" style="display: none;">
+            <div class="modal-content">
+                <h3>سلم الهاتف لـ: <span id="voter-name" style="color: #ffd700;"></span> ليقوم بالتصويت</h3>
+                <button id="start-vote-btn" class="btn-green" onclick="showVotingOptions()">قم بالتصويت</button>
+                
+                <div id="voting-options-view" style="display: none; margin-top: 20px;">
+                    <p>اختر الشخص الذي تشك به كقاتل (اختر شخص واحد فقط):</p>
+                    <div id="candidates-container"></div>
+                    <button class="btn-green" style="margin-top: 15px;" onclick="confirmVote()">تاكيد التصويت</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" style="display: none;">
+            <div class="modal-content" style="max-width: 450px;">
+                <div style="color: #4caf50; font-size: 40px; margin-bottom: 10px;">✓</div>
+                <h3>تم تسجيل جميع الأصوات</h3>
+                <button class="btn-gold" onclick="revealFinalResults()">اعلان النتائج</button>
+                
+                <div id="result-details" style="display: none; margin-top: 20px; text-align: right;">
+                    <h2 id="result-outcome-title" style="text-align: center; font-size: 1.8rem;"></h2>
+                    <p id="result-text-story" style="color: #ccc; line-height: 1.6; font-size: 0.95rem;"></p>
+                    <button class="btn-gold" style="width: 100%; margin-top: 20px;" onclick="goToMainScreen()">الصفحة الرئيسية</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            
+            <div id="modal-step-1">
+                <h3>اختر مستوى الصعوبة</h3>
+                <div class="difficulty-options">
+                    <button onclick="selectDifficulty('سهل')">سهل</button>
+                    <button onclick="selectDifficulty('عادي')">عادي</button>
+                    <button onclick="selectDifficulty('صعب')">صعب</button>
+                </div>
+            </div>
+            
+            <div id="modal-step-2" style="display: none;">
+                <h3>عدد المشتركين (من 3 لـ 8)</h3>
+                <input type="number" id="players-count" min="1" max="20" value="3" oninput="validatePlayersCountLive()">
+                <div id="error-message" class="error-msg"></div>
+                <button id="next-to-names-btn" class="btn-gold" onclick="confirmPlayersCount()">التالي</button>
+            </div>
+
+            <div id="modal-step-3" style="display: none;">
+                <h3>أدخل أسماء اللاعبين</h3>
+                <div id="players-inputs-container"></div>
+                <button class="btn-gold" onclick="startGameDataProcessing()">ابدأ القضية الآن</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
